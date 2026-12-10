@@ -44,3 +44,20 @@ def search_property(location: str):
         return {"message": "No PG found in this location"}
 
     return result
+
+
+
+# Filter properties by maximum rent
+@app.get("/filter-rent")
+def filter_rent(max_rent: int):
+
+    result = []
+
+    for property in properties:
+        if property["rent"] <= max_rent:
+            result.append(property)
+
+    if len(result) == 0:
+        return {"message": "No PG found within this budget"}
+
+    return result
