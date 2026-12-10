@@ -3,46 +3,44 @@ from fastapi import FastAPI
 
 app = FastAPI()
 
-
-properties = []
-
-@app.get("/")
-def home():
-    return {"message": "Welcome to PG and Hostel Finder"}
-
-
-@app.post("/add-property")
-def add_property(
-    property_name: str,
-    location: str,
-    room_type: str,
-    rent: int
-):
-    property = {
-        "id": len(properties) + 1,
-        "property_name": property_name,
-        "location": location,
-        "room_type": room_type,
-        "rent": rent
+# Sample PG data
+properties = [
+    {
+        "id": 1,
+        "name": "Sunshine PG",
+        "location": "Kondhwa",
+        "rent": 8000
+    },
+    {
+        "id": 2,
+        "name": "Royal Hostel",
+        "location": "Katraj",
+        "rent": 6000
+    },
+    {
+        "id": 3,
+        "name": "Green PG",
+        "location": "Kondhwa",
+        "rent": 7500
     }
+]
 
-    properties.append(property)
-
-    return {
-        "message": "Property added successfully",
-        "property": property
-    }
-
-
+# Display all properties
 @app.get("/properties")
 def get_properties():
     return properties
 
+# Search properties by location
+@app.get("/search")
+def search_property(location: str):
 
-@app.get("/properties/{property_id}")
-def get_property(property_id: int):
+    result = []
+
     for property in properties:
-        if property["id"] == property_id:
-            return property
+        if property["location"].lower() == location.lower():
+            result.append(property)
 
-    return {"message": "Property not found"}
+    if len(result) == 0:
+        return {"message": "No PG found in this location"}
+
+    return result
