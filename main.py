@@ -62,67 +62,43 @@
 
 #     return result
 
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+# 
+
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
 
 app = FastAPI()
 
-# Student data
-students = {}
-
-# Student model
-class Student(BaseModel):
+class Employee(BaseModel):
     name: str
-    age: int
-    course: str
+    age: int = Field(gt=18)
+    department: str
+    salary: float = Field(gt=0)
 
 
-# Home route
+employees = []
+
+
 @app.get("/")
 def home():
-    return {"message": "Welcome to Student Management API"}
+    return {"message": "Employee Management System"}
 
 
-# Display all students
-@app.get("/students")
-def get_students():
-    return students
+@app.post("/employees")
+def add_employee(employee: Employee):
+    employees.append(employee)
+    return {
+        "message": "Employee added successfully",
+        "employee": employee
+    }
 
 
-# Display student by ID
-@app.get("/students/{student_id}")
-def get_student(student_id: int):
-    if student_id not in students:
-        raise HTTPException(status_code=404, detail="Student not found")
-
-    return students[student_id]
+@app.get("/employees")
+def get_employees():
+    return employees
 
 
-# Add a new student
-@app.post("/students/{student_id}")
-def add_student(student_id: int, student: Student):
-    if student_id in students:
-        raise HTTPException(status_code=400, detail="Student already exists")
+@app.get("/employees/count")
+def employee_count():
+    return {"total_employees": len(employees)}
 
-    students[student_id] = student
-    return {"message": "Student added successfully", "student": student}
-
-
-# Update student details
-@app.put("/students/{student_id}")
-def update_student(student_id: int, student: Student):
-    if student_id not in students:
-        raise HTTPException(status_code=404, detail="Student not found")
-
-    students[student_id] = student
-    return {"message": "Student updated successfully", "student": student}
-
-
-# Delete student
-@app.delete("/students/{student_id}")
-def delete_student(student_id: int):
-    if student_id not in students:
-        raise HTTPException(status_code=404, detail="Student not found")
-
-    del students[student_id]
-    return {"message": "Student deleted successfully"}
