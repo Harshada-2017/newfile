@@ -436,6 +436,6 @@ searchForm.addEventListener("reset", function () {
     suggestionsBox.innerHTML = "";
 
     resultsBox.textContent =
-        "Apply your filters to find matching properties.";
+        "Apply your  filters to find matching properties.";
 
 });
