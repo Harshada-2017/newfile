@@ -21,3 +21,8 @@ RETURN s;
 
 MATCH (s:Student {id: 1})
 DELETE s;
+
+CREATE
+(s:Student {name: 'Rahul'})
+-[:STUDIES_AT]->
+(c:College {name: 'IMCC'});
