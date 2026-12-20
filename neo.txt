@@ -15,3 +15,6 @@ CREATE
 MATCH (s:Student)
 WHERE s.name = 'Rahul'
 RETURN s;
+MATCH (s:Student {id: 1})
+SET s.age = 24
+RETURN s;
