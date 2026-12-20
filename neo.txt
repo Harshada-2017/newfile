@@ -26,3 +26,5 @@ CREATE
 (s:Student {name: 'Rahul'})
 -[:STUDIES_AT]->
 (c:College {name: 'IMCC'});
+MATCH (s:Student)-[r:STUDIES_AT]->(c:College)
+RETURN s, r, c;
