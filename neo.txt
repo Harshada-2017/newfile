@@ -18,3 +18,6 @@ RETURN s;
 MATCH (s:Student {id: 1})
 SET s.age = 24
 RETURN s;
+
+MATCH (s:Student {id: 1})
+DELETE s;
