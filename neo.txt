@@ -1,0 +1,6 @@
+CREATE (s:Student {
+    id: 1,
+    name: 'Rahul',
+    age: 22,
+    course: 'MCA'
+});
