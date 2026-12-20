@@ -4,3 +4,5 @@ CREATE (s:Student {
     age: 22,
     course: 'MCA'
 });
+MATCH (s:Student)
+RETURN s;
