@@ -6,3 +6,5 @@ CREATE (s:Student {
 });
 MATCH (s:Student)
 RETURN s;
+MATCH (s:Student)
+RETURN s.name, s.age;
