@@ -1,30 +1,39 @@
-# Merge Sort Implementation
+
 def merge_sort(arr):
-    # base case : a list with 0 or 1 elements is sorted
-    if len(arr) <= 1:
-        return arr
-    # divide the array into two sub arrays
-    mid = len(arr) // 2
-    left = merge_sort(arr[:mid])
-    right = merge_sort(arr[mid:])
+    if len(arr) > 1:
+        mid = len(arr) // 2
 
-    # merge the sorted sub arrays
-    return merge(left, right)
+        left = arr[:mid]
+        right = arr[mid:]
 
-def merge(left, right):
-    merged = []
-    i, j = 0, 0
+        merge_sort(left)
+        merge_sort(right)
 
-    # compare elements from left and right sub arrays and merge them in sorted order
-    while i < len(left) and j < len(right):
-        if left[i] < right[j]:
-            merged.append(left[i])
+        i = j = k = 0
+
+        while i < len(left) and j < len(right):
+            if left[i] < right[j]:
+                arr[k] = left[i]
+                i += 1
+            else:
+                arr[k] = right[j]
+                j += 1
+            k += 1
+
+        while i < len(left):
+            arr[k] = left[i]
             i += 1
-        else:
-            merged.append(right[j])
-            j += 1
+            k += 1
 
-    # append any remaining elements from left and right sub arrays
-    merged.extend(left[i:])
-    merged.extend(right[j:])
-    return merged
+        while j < len(right):
+            arr[k] = right[j]
+            j += 1
+            k += 1
+
+arr = [28, 17, 44, 5, 10, 81, 11]
+
+print("Original Array:", arr)
+
+merge_sort(arr)
+
+print("Sorted Array:", arr)
