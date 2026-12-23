@@ -70,3 +70,23 @@ def delete_student(student_id: int):
             return {"message": "Student deleted"}
 
     return {"message": "Student not found"}
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Student(BaseModel):
+    name: str
+    age: int
+
+students = {
+    1: {"name": "Rahul", "age": 21}
+}
+
+@app.put("/student/{student_id}")
+def update_student(student_id: int, student: Student):
+    if student_id in students:
+        students[student_id] = student.dict()
+        return {"message": "Student updated"}
+
+    return {"message": "Student not found"}
