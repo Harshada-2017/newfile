@@ -24,3 +24,16 @@ def add_student(student: Student):
         "message": "Student Registered Successfully",
         "student": student
     }
+from fastapi import FastAPI
+
+app = FastAPI()
+
+students = [
+    {"id": 1, "name": "Rahul"},
+    {"id": 2, "name": "Priya"},
+    {"id": 3, "name": "Amit"}
+]
+
+@app.get("/students")
+def get_students():
+    return students
