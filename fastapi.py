@@ -37,3 +37,36 @@ students = [
 @app.get("/students")
 def get_students():
     return students
+from fastapi import FastAPI
+
+app = FastAPI()
+
+students = [
+    {"id": 1, "name": "Rahul"},
+    {"id": 2, "name": "Priya"}
+]
+
+@app.get("/student/{student_id}")
+def get_student(student_id: int):
+    for student in students:
+        if student["id"] == student_id:
+            return student
+
+    return {"message": "Student not found"}
+from fastapi import FastAPI
+
+app = FastAPI()
+
+students = [
+    {"id": 1, "name": "Rahul"},
+    {"id": 2, "name": "Priya"}
+]
+
+@app.delete("/student/{student_id}")
+def delete_student(student_id: int):
+    for student in students:
+        if student["id"] == student_id:
+            students.remove(student)
+            return {"message": "Student deleted"}
+
+    return {"message": "Student not found"}
